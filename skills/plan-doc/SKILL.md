@@ -1,6 +1,6 @@
 ---
 name: plan-doc
-description: Write plan documents before implementation when the user asks for a plan, 方案, 需求文档, 详细设计, design doc, or spec for new functionality, changes to existing functionality, code refactoring, operations and delivery, or another project task. Use for new projects too. Do not implement the change or use for a quick question.
+description: Write a plan document when the conversation already contains a preliminary approach and plan, proposed by the agent or the user, the user has explicitly agreed to it, and the user asks for a plan document, 方案, 需求文档, 详细设计, design doc, or spec; the task covers new functionality, changes to existing functionality, code refactoring, operations and delivery, a new project, or another project task. Do not trigger when the conversation has no preliminary approach and plan, when the user has not explicitly agreed to the one present, or for a quick question. Do not implement the change.
 ---
 
 # Plan Doc
@@ -9,14 +9,15 @@ Create task-specific plan documents; do not implement the planned change.
 
 ## Workflow
 
-1. **Identify intent.** Select the primary outcome and read its guide. For mixed tasks, also read the guides for the other requested outcomes. If the intent is unclear, start with the general guide and refine the selection during investigation.
+1. **Confirm entry state.** The conversation must already contain a preliminary approach and plan, proposed by the agent or the user, and the user must have explicitly agreed to it. If either is missing, stop: give or refine the preliminary approach and plan in the conversation, wait for the user's explicit agreement, and write no document in that state.
+2. **Identify intent.** Select the primary outcome and read its guide. For mixed tasks, also read the guides for the other requested outcomes. If the intent is unclear, start with the general guide and refine the selection during investigation.
    - [New functionality](reference/new-functionality/guide.md): add a capability, including a new project.
    - [Existing functionality change](reference/existing-functionality/guide.md): change, fix or retire behavior or business rules.
    - [Code refactoring](reference/refactoring/guide.md): change internal structure while preserving behavior.
    - [Operations and delivery](reference/operations/guide.md): change deployment, CI/CD, environment configuration or infrastructure.
    - [General](reference/general/guide.md): a project task outside the four types above.
-2. **Investigate and check.** Follow the selected guides to inspect the affected project context, constraints and consumers. Check the request and findings for ambiguity, contradictions and feasibility conflicts. If a blocker prevents identifying the task or its scope, ask before writing; use an interactive question tool when available, with at most four questions, options and a recommended default. After an answer or new finding, refine the intent and scope, load any newly relevant guides, and investigate and check again. Decisions that can wait with a sound default belong in the document. Finish the loop when the task and scope are clear, blockers are resolved, and the information needed to establish feasibility is available.
-3. **Read the format and write.** Read the format linked from the selected guide and [writing requirements](reference/writing.md), then apply both to the plan. When recording or resolving a decision, read [Plan Decisions](reference/decisions.md). For mixed tasks, also read the other relevant formats and incorporate their content into the primary type's document without duplicating sections.
+3. **Investigate and check.** Follow the selected guides to inspect the affected project context, constraints and consumers. Check the request and findings for ambiguity, contradictions and feasibility conflicts. If a blocker prevents identifying the task or its scope, ask before writing; use an interactive question tool when available, with at most four questions, options and a recommended default. After an answer or new finding, refine the intent and scope, load any newly relevant guides, and investigate and check again. Decisions that can wait with a sound default belong in the document. Finish the loop when the task and scope are clear, blockers are resolved, and the information needed to establish feasibility is available.
+4. **Read the format and write.** Read the format linked from the selected guide and [writing requirements](reference/writing.md), then apply both to the plan. When recording or resolving a decision, read [Plan Decisions](reference/decisions.md). For mixed tasks, also read the other relevant formats and incorporate their content into the primary type's document without duplicating sections.
 
 ## Document Rules
 
